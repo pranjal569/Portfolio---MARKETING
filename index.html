@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maxima Codes</title>
+<style>
+:root{--bg:#eef1f6;--page:#ffffff;--ink:#1d2433;--muted:#667085;--line:#e3e7ee;--code:#f6f8fb;--blue:#2457d6;--green:#14803c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:grid;place-items:center}
+.stage{width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;background:var(--page);container-type:inline-size;
+ display:grid;grid-template-rows:auto 1fr;padding:1.6cqw 2cqw;gap:1.2cqw;box-shadow:0 8px 30px rgba(0,0,0,.08);font-size:clamp(11px,.95cqw,17px)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap}
+h1{margin:0;font-size:2em;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1cqw;min-height:0}
+.card{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;padding:.4em .8em;border-bottom:1px solid var(--line);gap:.5em}
+.top h2{margin:0;font-size:1.1em}
+.top h2 span{color:var(--muted);font-weight:500;font-size:.85em}
+button{font:inherit;font-size:.9em;font-weight:600;border:0;border-radius:6px;background:var(--blue);color:#fff;padding:.35em .9em;cursor:pointer;min-height:32px;white-space:nowrap}
+button.done{background:var(--green)}
+button:focus-visible{outline:3px solid #9bb6ff;outline-offset:2px}
+pre{margin:0;flex:1;overflow:auto;background:var(--code);padding:.5em .8em;white-space:pre-wrap;overflow-wrap:anywhere;font:.86em/1.38 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#111827}
+.foot{padding:.45em .8em;border-top:1px solid var(--line);font-size:.88em;color:var(--muted)}
+.foot b{color:var(--green)}
+mark{background:#ffe066;color:inherit;border-radius:3px;padding:0 2px}
+.foot u{text-decoration:none;background:#ffe066;border-radius:3px;padding:0 2px}
+.rules{background:#fffbea;border-color:#f3e3a3}
+.rules ul{margin:0;padding:.7em .9em .7em 2em;flex:1;overflow:auto}
+.rules li{margin:.25em 0}
+code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 .3em;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ body{display:block}
+ .stage{width:100%;aspect-ratio:auto;min-height:100vh;font-size:15px;padding:16px}
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<header>
+ <h1>Maxima codes: Numerical Methods</h1>
+ <p><mark>Peele hisse</mark> naye sawaal ke hisaab se badlo, baaki sab same · Copy → paste → Shift + Enter</p>
+</header>
+<div class="grid">
+
+<div class="card"><div class="top"><h2>1. Trapezoidal <span>composite</span></h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+f(x) := <mark>1/(1+x^2)</mark>$
+a : <mark>-1</mark>$
+b : <mark>1</mark>$
+n : <mark>8</mark>$
+h : (b-a)/n$
+sum : f(a)+f(b)$
+for i : 1 thru n-1 do (
+    sum : sum + 2*f(a+i*h)
+)$
+I : (h/2)*sum$
+print("Integral =", float(I))$</pre>
+<div class="foot">Badlo: f(x) = ∫ ke andar · a = neeche · b = upar · n</div></div>
+
+<div class="card"><div class="top"><h2>2. Simpson 1/3 <span>composite</span></h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+f(x) := <mark>x^2*sin(2*x)</mark>$
+a : <mark>0</mark>$
+b : <mark>%pi</mark>$
+n : <mark>12</mark>$
+h : (b-a)/n$
+sum : f(a)+f(b)$
+for i : 1 thru n-1 do (
+    if mod(i,2) = 1
+    then sum : sum + 4*f(a+i*h)
+    else sum : sum + 2*f(a+i*h)
+)$
+I : (h/3)*sum$
+print("Integral =", float(I))$</pre>
+<div class="foot">Badlo: f(x) = ∫ ke andar · a = neeche · b = upar · n (even)</div></div>
+
+<div class="card"><div class="top"><h2>3. Bisection</h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+f(x) := <mark>-5*x^4 + 11*x^2 - 2</mark>$
+a : <mark>1</mark>$
+b : <mark>2</mark>$
+for i : 1 thru <mark>10</mark> do (
+    c : (a+b)/2,
+    if f(a)*f(c) &lt; 0 then b : c else a : c,
+    print("Iteration", i, " c =", float(c))
+)$</pre>
+<div class="foot">Badlo: f(x) = equation · a, b = interval · 10 = iterations</div></div>
+
+<div class="card"><div class="top"><h2>4. Runge-Kutta (RK4)</h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+f(x,y) := <mark>x+y</mark>$
+x : <mark>0</mark>$
+y : <mark>1</mark>$
+h : <mark>0.1</mark>$
+n : <mark>5</mark>$
+for i : 1 thru n do (
+    k1 : h*f(x,y),
+    k2 : h*f(x+h/2, y+k1/2),
+    k3 : h*f(x+h/2, y+k2/2),
+    k4 : h*f(x+h, y+k3),
+    y : y + (k1+2*k2+2*k3+k4)/6,
+    x : x+h,
+    print("x =", x, " y =", float(y))
+)$</pre>
+<div class="foot">Badlo: f = dy/dx · y(x₀) = y₀ → x, y · h · n = (end − start)/h</div></div>
+
+<div class="card"><div class="top"><h2>5. Euler</h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+f(x,y) := <mark>-y + x^2</mark>$
+x : <mark>0</mark>$
+y : <mark>1</mark>$
+h : <mark>0.5</mark>$
+n : <mark>6</mark>$
+for i : 1 thru n do (
+    y : y + h*f(x,y),
+    x : x+h,
+    print("x =", x, " y =", float(y))
+)$</pre>
+<div class="foot">Badlo: f = dy/dx (t ko x likho) · y(x₀) = y₀ → x, y · h · n = (end − start)/h</div></div>
+
+<div class="card"><div class="top"><h2>6. Gauss-Seidel</h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+x : <mark>0.5</mark>$
+y : <mark>-0.5</mark>$
+z : <mark>-0.5</mark>$
+for i : 1 thru <mark>10</mark> do (
+    x : <mark>(2 - y - z)/4</mark>,
+    y : <mark>(-6 - x - 2*z)/5</mark>,
+    z : <mark>(-4 - x - 2*y)/3</mark>,
+    print("Iteration", i, " x =", float(x), " y =", float(y), " z =", float(z))
+)$</pre>
+<div class="foot">Badlo: start x, y, z (na diye toh 0) · 10 = iterations · 3 formulas (R-M-D)</div></div>
+
+<div class="card"><div class="top"><h2>7. Lagrange interpolation</h2><button type="button">Copy</button></div>
+<pre>kill(all)$
+X : <mark>[1, 2, 3]</mark>$
+Y : <mark>[1, 8, 27]</mark>$
+n : length(X)$
+P : 0$
+for i : 1 thru n do (
+    L : 1,
+    for j : 1 thru n do (
+        if j # i then L : L*(x - X[j])/(X[i] - X[j])
+    ),
+    P : P + Y[i]*L
+)$
+print("P(x) =", expand(P))$
+print("P(2.5) =", float(subst(x=<mark>2.5</mark>, P)))$</pre>
+<div class="foot">Badlo: X = x values · Y = y values · 2.5 = jahan value chahiye</div></div>
+
+<div class="card rules"><div class="top"><h2>Yaad rakhne ke rules</h2></div>
+<ul>
+<li>Bahar ki line ke end mein <code>$</code></li>
+<li>Loop ke andar har line ke end mein <code>,</code></li>
+<li>Loop ki aakhri line ke end mein kuch nahi</li>
+<li>Loop band: <code>)$</code></li>
+<li>Guna mein hamesha <code>*</code>: <code>2*x</code></li>
+<li>π = <code>%pi</code>, √ = <code>sqrt( )</code></li>
+<li>t ho toh bhi x likho</li>
+<li>Print mein <code>"</code> hamesha jode mein</li>
+</ul></div>
+
+</div>
+</div>
+<script>
+{
+function selectPre(pre){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+function fallback(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.querySelector('.grid').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const pre=b.closest('.card').querySelector('pre');
+  const t=pre.textContent.replace(/\u00a0/g,' ').trim()+'\n';
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(err){}
+  if(!ok)ok=fallback(t);
+  if(!ok){selectPre(pre);b.textContent='Cmd/Ctrl + C dabao'}
+  else b.textContent='Copied ✓';
+  b.classList.toggle('done',ok);
+  setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1800);
+});
+}
+</script>
+</body>
+</html>
